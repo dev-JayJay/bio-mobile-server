@@ -12,7 +12,6 @@ const voteRoutes = require("./routes/vote");
 const app = express();
 app.use(cors());
 app.use(bodyParser.json());
-
 // Connect to MongoDB Atlas
 
 mongoose.connect(process.env.MONGO_URI)
@@ -24,6 +23,12 @@ app.use("/admin", adminRoutes);
 app.use("/candidate", candidateRoutes);
 app.use("/session", sessionRoutes);
 app.use("/vote", voteRoutes);
+app.get("/", (req, res) => {
+  res.json({
+    success: true,
+    message: "Welcome to bio voting server",
+  });
+});
 
 // Start server
 const PORT = process.env.PORT || 5000;

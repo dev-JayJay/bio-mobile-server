@@ -8,6 +8,7 @@ const adminRoutes = require("./routes/admin");
 const candidateRoutes = require("./routes/candidate");
 const sessionRoutes = require("./routes/session");
 const voteRoutes = require("./routes/vote");
+const positionRoutes = require("./routes/position");
 
 const app = express();
 app.use(cors());
@@ -23,6 +24,7 @@ app.use("/admin", adminRoutes);
 app.use("/candidate", candidateRoutes);
 app.use("/session", sessionRoutes);
 app.use("/vote", voteRoutes);
+app.use("/position", positionRoutes);
 app.get("/", (req, res) => {
   res.json({
     success: true,
